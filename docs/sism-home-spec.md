@@ -25,7 +25,7 @@
   `proxy.ts` 는 그 목록에 있는 호스트만 rewrite 하므로 다른 손질은 필요 없습니다.
 - proofer.tech 는 와일드카드 DNS 라 sism.proofer.tech 는 이미 응답합니다(지금은 루트 랜딩을 보여 줍니다).
   DNS 레코드와 Vercel 도메인 등록 작업은 따로 하지 않습니다. 상수를 넣는 커밋부터 `/` 가 있어야 404 가 나지 않습니다.
-- `app/subs/sism/layout.tsx` 는 루트(`app/(root)/components/Providers`)와 같은 Providers(채널톡, Tally)를 씌웁니다.
+- `app/subs/sism/layout.tsx` 는 채널톡 Providers 를 씌웁니다. Tally 팝업은 5절의 "이메일로 견적 받아보기" 한 자리에서만 씁니다.
   `Organization` 구조화 데이터는 ax 레이아웃과 같은 형식으로 넣고 url 만 sism 으로 씁니다.
 
 ## 3. 메타데이터, 사이트맵, robots
@@ -79,7 +79,10 @@
     `.ax-dock` 과 같습니다. `prefers-reduced-motion: reduce` 이면 전환 없이 나타나고 사라집니다.
   - 버튼은 위의 다른 상담 버튼과 같은 sism `InquireButton`(채널톡 메신저)을 씁니다.
   - 4절의 규칙대로 컴포넌트와 스타일은 `app/subs/sism/` 안에 사본으로 둡니다. ax 와 루트의 파일은 고치지 않습니다.
-- "이메일로 견적 받아보기"는 시안 그대로 제목("견적 요청")과 작성 양식이 채워진 mailto 입니다.
+- "이메일로 견적 받아보기"는 mailto 가 아니라 Tally 폼 팝업을 엽니다(요구사항 da5f7ace). 폼은 루트 랜딩의
+  `InquireButton` 이 여는 것과 같은 문의 폼(`src/hooks/tally.ts` 의 `useTallyInquireForm`, 폼 id `wALJdk`)이고,
+  팝업 옵션도 그 훅의 기본값을 씁니다. Tally 스크립트는 `app/layout.tsx` 가 모든 서브도메인에 이미 싣습니다.
+  버튼의 문구, 모양(`sism-btn-p`), 자리, 모션은 그대로 두고 누를 때의 동작만 바뀝니다. 상담 버튼(채널톡)은 바꾸지 않습니다.
 - 푸터의 회사 표기는 루트 푸터와 같게 "프루퍼 주식회사", 대표 "임한솔, 임덕만" 으로 씁니다
   (시안의 "프루퍼주식회사 | 대표이사 임한솔" 대신).
 
@@ -122,4 +125,6 @@ proofer.tech 가 ax.proofer.tech 로 보내는 두 자리와 같은 방식으로
   비교합니다. 세 폭 모두 가로 스크롤이 없습니다(`document.documentElement.scrollWidth <= innerWidth`).
 - 채널톡 버튼이 보이고, 무료상담 신청 버튼(960px 이하 모바일 메뉴와 도킹 CTA 포함)이 메신저를 엽니다. 390px 에서 채널톡 버튼이
   미니 헤더와 하단 콘텐츠(상담 CTA, 푸터)를 가리지 않습니다.
+- 비용 섹션(`#price`)의 "이메일로 견적 받아보기" 를 누르면 메일 앱이 열리지 않고 Tally 문의 폼 팝업(`wALJdk`)이 뜹니다.
+  1440px 와 390px 에서 모두 그렇고, 팝업을 닫으면 페이지가 그대로 남습니다.
 - proofer.tech, ax.proofer.tech 의 `/` 가 바뀌기 전과 같게 보입니다(proofer.tech 푸터의 진입점 링크만 다릅니다).
