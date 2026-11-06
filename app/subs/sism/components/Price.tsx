@@ -1,7 +1,7 @@
-import s from "./Price.module.scss";
+"use client";
 
-const MAILTO =
-  "mailto:info@proofer.tech?subject=%EA%B2%AC%EC%A0%81%20%EC%9A%94%EC%B2%AD&body=%EC%9A%94%EA%B5%AC%EC%82%AC%ED%95%AD%EB%AA%85%EC%84%B8%EC%84%9C%EB%A5%BC%20%EC%B2%A8%EB%B6%80%ED%95%98%EC%8B%9C%EA%B1%B0%EB%82%98%20%EC%95%84%EB%9E%98%EC%97%90%20%ED%95%84%EC%9A%94%ED%95%9C%20%EA%B8%B0%EB%8A%A5%EC%9D%84%20%EC%A0%81%EC%96%B4%20%EC%A3%BC%EC%84%B8%EC%9A%94.%0A%0A%ED%9A%8C%EC%82%AC%EB%AA%85%3A%0A%EB%8B%B4%EB%8B%B9%EC%9E%90%20%EC%97%B0%EB%9D%BD%EC%B2%98%3A%0A%ED%95%84%EC%9A%94%ED%95%9C%20%EA%B8%B0%EB%8A%A5%3A%0A%ED%9D%AC%EB%A7%9D%20%EC%98%A4%ED%94%88%20%EC%8B%9C%EA%B8%B0%3A%0A";
+import useTallyInquireForm from "@/src/hooks/tally";
+import s from "./Price.module.scss";
 
 const PLANS = [
   {
@@ -35,6 +35,7 @@ const PLANS = [
 ];
 
 export default function Price() {
+  const { openTallyPopup } = useTallyInquireForm({});
   return (
     <section id="price" className={s.root}>
       <div className={`sism-container ${s.inner}`}>
@@ -75,9 +76,9 @@ export default function Price() {
             <strong>하루 안에 메일로 견적을 드립니다</strong>
             <p>요구사항명세서를 첨부하거나 필요한 기능을 정리해 보내 주세요.</p>
           </div>
-          <a href={MAILTO} className="sism-btn-p">
+          <button type="button" className="sism-btn-p" onClick={openTallyPopup}>
             이메일로 견적 받아보기
-          </a>
+          </button>
         </div>
       </div>
     </section>
