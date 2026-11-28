@@ -1,28 +1,23 @@
 "use client";
 
 import React from "react";
-import { useChannelIOApi } from "react-channel-plugin";
-import { useIsChannelIOLoaded } from "@/src/hooks/channel";
+import { openQuiry } from "@/src/hooks/quiry";
 
 interface InquireButtonProps {
   className?: string;
   children: React.ReactNode;
+  /** 대화에 남는 누른 자리 이름 */
+  spot?: string;
 }
 
-/** "무료상담 신청" 버튼. 채널톡 메신저를 연다(docs/sism-home-spec.md 5절). */
+/** "무료상담 신청" 버튼. quiry 상담창을 연다(docs/sism-home-spec.md 5절). */
 export default function InquireButton({
   className,
   children,
+  spot = "sism-inquire",
 }: InquireButtonProps) {
-  const isChannelIOLoaded = useIsChannelIOLoaded();
-  const { showMessenger } = useChannelIOApi();
-
   return (
-    <button
-      type="button"
-      className={className}
-      onClick={() => (isChannelIOLoaded ? showMessenger() : null)}
-    >
+    <button type="button" className={className} onClick={() => openQuiry(spot)}>
       {children}
     </button>
   );

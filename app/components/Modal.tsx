@@ -1,6 +1,6 @@
 import React from "react";
 import NotReadyYetLetter from "@/app/components/NotReadyYetLetter";
-import { useChannelIOApi } from "react-channel-plugin";
+import { openQuiry } from "@/src/hooks/quiry";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -106,7 +106,6 @@ export function ServiceEndedModal({
   isOpened,
   onCloseClick,
 }: ServiceEndedModalProps) {
-  const { showMessenger } = useChannelIOApi();
   return (
     <BaseModal
       isOpened={isOpened}
@@ -119,7 +118,7 @@ export function ServiceEndedModal({
           관심 보내주셔서 감사합니다. 서비스의 히스토리를 포함한 문의는 아래
           문의하기를 통해 부탁드리겠습니다.
         </p>
-        <Button onClick={() => showMessenger()}>문의하기</Button>
+        <Button onClick={() => openQuiry("modal")}>문의하기</Button>
       </div>
     </BaseModal>
   );
@@ -138,7 +137,6 @@ export function AnnouncementModal({
   isOpened,
   onCloseClick,
 }: AnnouncementModalProps) {
-  const { showMessenger } = useChannelIOApi();
   return (
     <BaseModal
       isOpened={isOpened}
@@ -149,7 +147,7 @@ export function AnnouncementModal({
       <div className="flex flex-col gap-3">
         <p>{content}</p>
         <p>문의는 아래 문의하기를 통해 부탁드리겠습니다.</p>
-        <Button onClick={() => showMessenger()}>문의하기</Button>
+        <Button onClick={() => openQuiry("modal")}>문의하기</Button>
       </div>
     </BaseModal>
   );

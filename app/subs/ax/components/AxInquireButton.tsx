@@ -1,30 +1,29 @@
 "use client";
 
 import React from "react";
-import { useChannelIOApi } from "react-channel-plugin";
-import { useIsChannelIOLoaded } from "@/src/hooks/channel";
+import { openQuiry } from "@/src/hooks/quiry";
 
 interface AxInquireButtonProps {
   className?: string;
   children: React.ReactNode;
+  /** 대화에 남는 누른 자리 이름 */
+  spot?: string;
   style?: React.CSSProperties;
 }
 
-/** "무료 AX 상담" 버튼. 채널톡 상담을 연다(Tally 아님). */
+/** "무료 AX 상담" 버튼. quiry 상담창을 연다(Tally 아님). */
 export default function AxInquireButton({
   className,
   children,
+  spot = "ax-inquire",
   style,
 }: AxInquireButtonProps) {
-  const isChannelIOLoaded = useIsChannelIOLoaded();
-  const { showMessenger } = useChannelIOApi();
-
   return (
     <button
       type="button"
       className={className}
       style={style}
-      onClick={() => (isChannelIOLoaded ? showMessenger() : null)}
+      onClick={() => openQuiry(spot)}
     >
       {children}
     </button>
