@@ -71,8 +71,9 @@ export default async function Layout({ children }: any) {
     <LandingPageShellLayout
       portals={portals}
       logoSrc={"/assets/images/with-cto/pwa-512x512.png"}
-      channelIO={{
-        hideChannelButtonOnBoot: true,
+      quiry={{
+        widget: "withcto",
+        launcher: false,
       }}
     >
       {children}

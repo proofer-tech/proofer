@@ -2,7 +2,6 @@
 import React, { useContext, useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Skeleton } from "@/components/ui/skeleton";
 import {
   Popover,
   PopoverAnchor,
@@ -11,7 +10,6 @@ import {
 import { cn } from "@/lib/utils";
 import TallyContext from "@/src/contexts/TallyContext";
 import { useIsMobileMedia } from "@/src/hooks/mediaQuery";
-import { useIsChannelIOLoaded } from "@/src/hooks/channel";
 
 // 창 세로 스크롤 위치를 추적한다.
 function useScrollY() {
@@ -103,8 +101,6 @@ export function InquireWidget({
 
   const [isWidget, setIsWidget] = useState<boolean>(false);
 
-  const isChannelIOLoaded = useIsChannelIOLoaded();
-
   useEffect(() => {
     if (offsetPinRef.current === null) return;
     const rect = offsetPinRef.current.getBoundingClientRect();
@@ -121,8 +117,7 @@ export function InquireWidget({
   return (
     <>
       <div ref={offsetPinRef} />
-      {!isChannelIOLoaded ? <Skeleton className="h-[9em] rounded-md" /> : <></>}
-      {isChannelIOLoaded && (
+      {
         <div
           className={cn(
             "animate-in fade-in",
@@ -168,7 +163,7 @@ export function InquireWidget({
             </div>
           </div>
         </div>
-      )}
+      }
     </>
   );
 }

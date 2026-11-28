@@ -12,7 +12,7 @@ import {
 import React, { useCallback, useEffect, useState } from "react";
 import Footer from "@/app/components/Footer";
 import Header, { HeaderPortal } from "@/app/components/Header";
-import { ReactChannelIO } from "react-channel-plugin";
+import QuiryWidget from "@/src/components/QuiryWidget";
 import TallyContext from "@/src/contexts/TallyContext";
 
 function useDisclosure(initial: boolean) {
@@ -46,9 +46,10 @@ interface LandingPageShellLayoutProps extends Omit<
 > {
   portals: readonly HeaderPortal[];
   logoSrc?: string;
-  channelIO?: {
-    hideChannelButtonOnBoot: boolean;
-    customLauncherSelector?: string;
+  /** quiry 위젯. widget 기본값 proofer, launcher 가 false 면 런처 없이 코드로만 연다 */
+  quiry?: {
+    widget?: string;
+    launcher?: boolean;
   };
   isServiceEnded?: boolean;
 }
@@ -56,7 +57,7 @@ export default function LandingPageShellLayout({
   portals,
   children,
   logoSrc = "/assets/images/branding.svg",
-  channelIO,
+  quiry,
   isServiceEnded = false,
   ...props
 }: LandingPageShellLayoutProps) {
@@ -84,12 +85,7 @@ export default function LandingPageShellLayout({
     }
   }, [hash]);
   return (
-    <ReactChannelIO
-      pluginKey={process.env.NEXT_PUBLIC_CHANNEL_ID_PLUGIN_KEY!}
-      language="ko"
-      autoBoot
-      {...channelIO}
-    >
+    <>
       <LandingPageShell isNavbarOpened={navbarDisclosure[0]} {...props}>
         <Header
           isNavbarOpened={navbarDisclosure[0]}
@@ -138,6 +134,10 @@ export default function LandingPageShellLayout({
         isOpened={serviceEndedModalOpened}
         onCloseClick={serviceEndedModal.close}
       />
-    </ReactChannelIO>
+      <QuiryWidget
+        widget={quiry?.widget ?? "proofer"}
+        launcher={quiry?.launcher ?? true}
+      />
+    </>
   );
 }
