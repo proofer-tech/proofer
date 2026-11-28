@@ -68,6 +68,8 @@
 - 상담 버튼("무료상담 신청": 헤더, 히어로, 수행 이력 줄, 상담 CTA, 모바일 메뉴)은 전부 채널톡 메신저를 엽니다.
   ax 의 `app/subs/ax/components/AxInquireButton` 과 같은 방식(`useChannelIOApi().showMessenger`,
   `src/hooks/channel.ts` 의 로드 확인)이고, Tally 팝업은 쓰지 않습니다(요구사항 aa57ff47).
+- 수행 이력 줄에는 "무료상담 신청" 왼쪽에 같은 모양의 "포트폴리오 요청하기" 버튼을 둡니다. 이 버튼도 같은 `InquireButton` 으로
+  채널톡 메신저를 엽니다.
   시안의 `mailto:info@proofer.tech` 는 시안 도구에 상담 흐름이 없어서 쓴 자리입니다.
 - 채널톡 위젯은 2절의 Providers 가 모든 페이지에 띄웁니다. 환경변수는 다른 곳과 같은 `NEXT_PUBLIC_CHANNEL_ID_PLUGIN_KEY` 입니다.
 - 도킹 CTA(화면 아래쪽에 떠 있는 "무료상담 신청" 바)는 시안에 없지만 proofer.tech, ax.proofer.tech 와 같은 모듈로

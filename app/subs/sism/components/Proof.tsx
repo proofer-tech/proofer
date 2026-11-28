@@ -44,7 +44,12 @@ export default function Proof() {
                 이어집니다.
               </p>
             </div>
-            <InquireButton className={s.btn}>무료상담 신청</InquireButton>
+            <div className={s.actions}>
+              <InquireButton className={s.btn}>
+                포트폴리오 요청하기
+              </InquireButton>
+              <InquireButton className={s.btn}>무료상담 신청</InquireButton>
+            </div>
           </div>
         </div>
       </div>
