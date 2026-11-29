@@ -1,5 +1,5 @@
 // quiry 문의 위젯 제어. 로더(w.js)가 아직 안 올라왔으면 호출을 큐에 쌓고, 로더가 올라오면 그대로 처리한다.
-// 로더 규격: https://quiry.vercel.app/w.js (data-workspace, data-widget)
+// 로더 규격: https://quiry.me/w.js (data-workspace, data-widget)
 
 type QuiryApi = {
   open: (o?: { spot?: string; conversationId?: string }) => void;

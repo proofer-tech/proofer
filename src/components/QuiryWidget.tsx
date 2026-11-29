@@ -4,8 +4,7 @@ import Script from "next/script";
 import { useEffect } from "react";
 import { quiry } from "@/src/hooks/quiry";
 
-const QUIRY_URL =
-  process.env.NEXT_PUBLIC_QUIRY_URL ?? "https://quiry.vercel.app";
+const QUIRY_URL = process.env.NEXT_PUBLIC_QUIRY_URL ?? "https://quiry.me";
 
 interface QuiryWidgetProps {
   /** quiry 위젯 키: proofer, ax, blog, sism, withcto */
