@@ -6,6 +6,14 @@ export default function OtelRoot() {
       <p className="mt-3 text-proofer-gray">
         팀에 안내받은 주소(otel.proofer.tech/팀이름)로 접속해 주세요.
       </p>
+      <p className="mt-12 text-sm">
+        <a
+          href="https://proofer.tech/docs/privacy"
+          className="font-bold underline"
+        >
+          개인정보 처리방침
+        </a>
+      </p>
     </main>
   );
 }

@@ -15,6 +15,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           <span>사업자등록번호 337-81-03650</span>
           <span>서울 강남구 강남대로112길 47, 2층 421A</span>
           <span>info@proofer.tech</span>
+          <a href="https://proofer.tech/docs/privacy">
+            <b>개인정보 처리방침</b>
+          </a>
         </div>
       </footer>
     </Shell>

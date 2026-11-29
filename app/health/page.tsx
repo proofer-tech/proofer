@@ -11,6 +11,7 @@ import { apiFetcher } from "@/src/swr";
 import { Health, HealthState } from "@/src/types/health";
 import { useSearchParams } from "next/navigation";
 import { cond, constant, matches, stubTrue } from "lodash";
+import { openQuiry } from "@/src/hooks/quiry";
 
 const HealthStateLabel = {
   [HealthState.UP]: "운영중",
@@ -122,7 +123,7 @@ export default function HealthPage() {
               matches(HealthState.MAINTENANCE),
               constant(
                 <p className="text-center">
-                  궁금하신 사항은 아래 채널톡을 통해 문의해주시면 최대한 빠르게
+                  궁금하신 사항은 문의 위젯으로 남겨주시면 최대한 빠르게
                   답변드리겠습니다.
                 </p>,
               ),
@@ -131,12 +132,21 @@ export default function HealthPage() {
               stubTrue,
               constant(
                 <p className="text-center">
-                  혹시 문제를 겪고 계시나요? 문제상황을 채널톡으로 전달해주시면
-                  빠르게 확인 후 답변해드리겠습니다!
+                  혹시 문제를 겪고 계시나요? 문제상황을 문의 위젯으로
+                  전달해주시면 빠르게 확인 후 답변해드리겠습니다!
                 </p>,
               ),
             ],
           ])(serviceHealth(data)?.state)
+        )}
+        {!isLoading && (
+          <button
+            type="button"
+            onClick={() => openQuiry("health")}
+            className="rounded-full border px-5 py-2 text-base font-medium"
+          >
+            문의하기
+          </button>
         )}
       </div>
       <div className="flex flex-wrap justify-center gap-4 py-8">

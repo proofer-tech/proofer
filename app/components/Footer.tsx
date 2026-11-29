@@ -39,6 +39,11 @@ export default function Footer({ linkGroups }: FooterProps) {
               </a>
               )
             </p>
+            <p className={muted}>
+              <a href="/docs/privacy" className={`${muted} font-bold`}>
+                개인정보 처리방침
+              </a>
+            </p>
           </div>
           <div className="flex items-center gap-4">
             <IconPhoneCall color="var(--color-darkgray-2)" size={"1em"} />

@@ -516,6 +516,9 @@ export default function Page() {
           <span>서울 강남구 강남대로112길 47, 2층 421A호</span>
           <a href="https://proofer.tech">proofer.tech</a>
           <span>info@proofer.tech</span>
+          <a href="https://proofer.tech/docs/privacy">
+            <b>개인정보 처리방침</b>
+          </a>
         </div>
       </footer>
     </div>

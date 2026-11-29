@@ -22,6 +22,11 @@ export default function Footer() {
           <div>사업자등록번호 337-81-03650</div>
           <div>벤처기업확인 제20260722010048호</div>
           <div>서울 강남구 강남대로112길 47, 2층 421A</div>
+          <div>
+            <a href="/docs/privacy">
+              <b>개인정보 처리방침</b>
+            </a>
+          </div>
           <Image
             className="venture-mark"
             src="/assets/images/venturein/벤처기업확인마크_가로조합.png"

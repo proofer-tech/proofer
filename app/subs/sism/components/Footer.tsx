@@ -23,6 +23,11 @@ export default function Footer() {
             <a href="mailto:info@proofer.tech">info@proofer.tech</a> |{" "}
             <a href="https://proofer.tech">proofer.tech</a>
           </span>
+          <span>
+            <a href="https://proofer.tech/docs/privacy">
+              <b>개인정보 처리방침</b>
+            </a>
+          </span>
         </div>
       </div>
     </footer>

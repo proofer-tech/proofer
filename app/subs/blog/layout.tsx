@@ -23,6 +23,7 @@ export const metadata = generateMetadataFromTitle(
 const FOOTER_LINKS = [
   ["프루퍼 홈", "https://proofer.tech"],
   ["RSS", "/rss.xml"],
+  ["개인정보 처리방침", "https://proofer.tech/docs/privacy"],
 ] as const;
 
 export default function BlogLayout({
@@ -80,7 +81,7 @@ export default function BlogLayout({
                 <a
                   key={href}
                   href={href}
-                  className={`rounded-proofer-xs hover:text-proofer-blue ${FOCUS_RING}`}
+                  className={`rounded-proofer-xs hover:text-proofer-blue ${FOCUS_RING} ${href.endsWith("/docs/privacy") ? "font-bold" : ""}`}
                 >
                   {label}
                 </a>

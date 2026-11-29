@@ -7,6 +7,10 @@
     {
       "path": "/api/cron/otel-retention",
       "schedule": "0 19 * * *"
+    },
+    {
+      "path": "/api/cron/payapp-retention",
+      "schedule": "0 18 * * *"
     }
   ]
 }
