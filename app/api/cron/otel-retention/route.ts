@@ -1,8 +1,8 @@
 import { gzipSync } from "node:zlib";
 import { NextRequest, NextResponse } from "next/server";
 import { sql } from "drizzle-orm";
-import { put } from "@vercel/blob";
-import { dz } from "@/database/engine";
+import { del, list, put } from "@vercel/blob";
+import { dz } from "../../../../database/engine";
 
 export const runtime = "nodejs";
 export const maxDuration = 300;
@@ -11,7 +11,10 @@ export const maxDuration = 300;
 // Vercel Blob(private 스토어 proofer-otel-archive)으로 옮긴다. 올라간 것을 확인한 행만 DB 에서 뺀다.
 //   otel/{tenant}/{yyyy}/{mm}/{dd}/{table}-{첫 id}-{끝 id}.ndjson.gz
 // Vercel Cron 이 매일 부른다(vercel.json). CRON_SECRET 이 Authorization 헤더로 온다.
+// 아카이브 사본은 수신일로부터 OTEL_ARCHIVE_RETENTION_DAYS(기본 365, 최소 90) 뒤에 파기한다.
 const DEFAULT_DAYS = 90;
+const DEFAULT_ARCHIVE_DAYS = 365;
+const MIN_ARCHIVE_DAYS = 90;
 const CHUNK = 5000;
 const MAX_ROUNDS = 20;
 
@@ -26,6 +29,46 @@ type Row = {
 function retentionDays(): number {
   const n = Number(process.env.OTEL_RETENTION_DAYS);
   return Number.isInteger(n) && n >= 7 ? n : DEFAULT_DAYS;
+}
+
+function archiveRetentionDays(
+  raw = process.env.OTEL_ARCHIVE_RETENTION_DAYS,
+): number {
+  const n = Number(raw);
+  return Number.isInteger(n) && n >= MIN_ARCHIVE_DAYS
+    ? n
+    : DEFAULT_ARCHIVE_DAYS;
+}
+
+// 경로의 yyyy/mm/dd 는 수신일(UTC 가 아닌 DB 시간대)이다. 컷오프 날짜보다 이른 묶음만 지운다.
+const PATH_DAY = /^otel\/[^/]+\/(\d{4})\/(\d{2})\/(\d{2})\//;
+function isExpired(pathname: string, days: number, now = new Date()): boolean {
+  const m = PATH_DAY.exec(pathname);
+  if (!m) return false;
+  const day = Date.UTC(+m[1], +m[2] - 1, +m[3]);
+  const cutoff = Date.UTC(
+    now.getUTCFullYear(),
+    now.getUTCMonth(),
+    now.getUTCDate() - days,
+  );
+  return day < cutoff;
+}
+
+async function purgeArchive(days: number, token: string) {
+  let deleted = 0;
+  let cursor: string | undefined;
+  do {
+    const page = await list({ prefix: "otel/", cursor, limit: 1000, token });
+    const urls = page.blobs
+      .filter((b) => isExpired(b.pathname, days))
+      .map((b) => b.url);
+    if (urls.length) {
+      await del(urls, { token });
+      deleted += urls.length;
+    }
+    cursor = page.hasMore ? page.cursor : undefined;
+  } while (cursor);
+  return deleted;
 }
 
 async function archiveChunk(table: Table, days: number, token: string) {
@@ -108,11 +151,15 @@ export async function GET(req: NextRequest) {
   try {
     const logs = await archive("otel_log_record", days, token);
     const raw = await archive("otel_raw_batch", days, token);
+    const archiveDays = archiveRetentionDays();
+    const purged = await purgeArchive(archiveDays, token);
     console.log(
-      `otel archive: ${days}d, log=${logs.rows} rows/${logs.files} files, raw=${raw.rows} rows/${raw.files} files`,
+      `otel archive: ${days}d, log=${logs.rows} rows/${logs.files} files, raw=${raw.rows} rows/${raw.files} files, purged ${purged} files older than ${archiveDays}d`,
     );
     return NextResponse.json({
       days,
+      archive_days: archiveDays,
+      purged,
       otel_log_record: logs,
       otel_raw_batch: raw,
     });
