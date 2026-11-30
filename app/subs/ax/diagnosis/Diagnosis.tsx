@@ -8,7 +8,6 @@ import { generateSubdomainPath } from "@/src/path";
 import { SUB_DOMAIN } from "@/src/constants";
 import {
   AREAS,
-  BENCHMARK,
   QUESTION_COUNT,
   RECOMMEND,
   STAGES,
@@ -27,17 +26,30 @@ type Step = "intro" | "industry" | "q" | "result";
 
 const href = (path: string) => generateSubdomainPath(path, SUB_DOMAIN.ax);
 
+/**
+ * 진단을 마친 1건을 HR Avengers 의 누적 참여자 수에 더한다. 업종, 단계, 유입 경로만 보낸다.
+ * 운영 도메인에서만 보내서 미리보기와 로컬 실행은 세지 않는다. 실패해도 화면에는 영향이 없다.
+ */
+const COMPLETION_ENDPOINT = "https://hravengers.co.kr/api/ax-completions";
+
+function recordCompletion(industry: Industry, stage: string, source: string) {
+  if (window.location.hostname !== "ax.proofer.tech") return;
+  fetch(COMPLETION_ENDPOINT, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ industry, stage, source }),
+    keepalive: true,
+  }).catch(() => {});
+}
+
 function Bar({
   label,
   value,
   strong,
-  decimal,
 }: {
   label: string;
   value: number;
   strong?: boolean;
-  /** 공개 평균처럼 소수 한 자리로 보여 줄 값 */
-  decimal?: boolean;
 }) {
   return (
     <div className={`${s.bar}${strong ? ` ${s.barStrong}` : ""}`}>
@@ -45,7 +57,7 @@ function Bar({
       <span className={s.barTrack}>
         <span className={s.barFill} style={{ width: `${value}%` }} />
       </span>
-      <span className={s.barValue}>{decimal ? value.toFixed(1) : value}</span>
+      <span className={s.barValue}>{value}</span>
     </div>
   );
 }
@@ -96,12 +108,14 @@ export default function Diagnosis() {
         setIdx(idx + 1);
       } else {
         const score = totalScore(next);
+        const stage = stageOf(score).label;
         track("ax_diagnosis_complete", {
           from,
           industry: industry ?? "general",
-          stage: stageOf(score).label,
+          stage,
           score,
         });
+        recordCompletion(industry ?? "general", stage, from);
         setStep("result");
       }
     }, 220);
@@ -144,8 +158,8 @@ export default function Diagnosis() {
               <strong>약 3분</strong>
             </li>
             <li>
-              <span>비교 기준</span>
-              <strong>기보 AX혁신지수 1차 평균</strong>
+              <span>결과</span>
+              <strong>5단계 · 영역별 점수</strong>
             </li>
           </ul>
           <div className={s.actions}>
@@ -266,7 +280,6 @@ function Result({
   const pos = stagePosition(score);
   const areas = areaScores(questions, answers);
   const weak = weakest(questions, answers);
-  const manufacturing = industry === "manufacturing";
 
   return (
     <section className={s.result}>
@@ -303,34 +316,11 @@ function Result({
         </div>
       </div>
 
-      <div className={s.grid}>
-        <div className={s.card}>
-          <h3 className={s.h3}>영역별 점수</h3>
-          {AREAS.map((a) => (
-            <Bar key={a.key} label={a.label} value={areas[a.key]} />
-          ))}
-        </div>
-        <div className={s.card}>
-          <h3 className={s.h3}>다른 회사와 비교</h3>
-          <Bar label="우리 회사" value={score} strong />
-          <Bar label="벤처기업 전체 평균" value={BENCHMARK.all} decimal />
-          {manufacturing ? (
-            <Bar label="제조업 평균" value={BENCHMARK.manufacturing} decimal />
-          ) : (
-            <Bar
-              label="기술서비스업 평균"
-              value={BENCHMARK.techService}
-              decimal
-            />
-          )}
-          <p className={s.small}>
-            평균은 {BENCHMARK.source} 공개 수치입니다. 이 진단은 같은 네 영역과
-            다섯 단계를 쓰지만 가중치 없이 계산해서 점수가 정확히 같지는
-            않습니다.
-            {!manufacturing &&
-              " 업무 흐름 문항은 제조업이 아닌 회사에 맞게 바꿔서, 참고용으로 보시면 됩니다."}
-          </p>
-        </div>
+      <div className={s.card}>
+        <h3 className={s.h3}>영역별 점수</h3>
+        {AREAS.map((a) => (
+          <Bar key={a.key} label={a.label} value={areas[a.key]} />
+        ))}
       </div>
 
       <div className={s.card}>
@@ -383,8 +373,8 @@ function Result({
           처음부터 다시 하기
         </button>
         <span className={s.note}>
-          답한 내용은 저장하지 않습니다. 진단을 마친 횟수와 단계만 익명 통계로
-          셉니다.
+          답한 내용은 저장하지 않습니다. 진단을 마친 횟수와 업종, 단계만 익명
+          통계로 셉니다.
         </span>
       </div>
     </section>
