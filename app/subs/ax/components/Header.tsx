@@ -72,6 +72,9 @@ export default function Header() {
           ))}
         </nav>
         <div className="acts">
+          <Link className="btn ghost go" href={href("/diagnosis")}>
+            AX 자가진단
+          </Link>
           <Link
             className="btn ghost go"
             href={href(open ? SEGMENTS.enterprise.path : OPEN.path)}
