@@ -341,7 +341,13 @@ function Result({
               decimal
             />
           )}
-          <p className={s.small}>평균은 {BENCHMARK.source} 기준입니다.</p>
+          <p className={s.small}>
+            평균은{" "}
+            <a href={BENCHMARK.sourceUrl} target="_blank" rel="noreferrer">
+              {BENCHMARK.sourceLabel}
+            </a>{" "}
+            기준입니다.
+          </p>
         </div>
       </div>
 
