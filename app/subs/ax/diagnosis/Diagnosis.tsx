@@ -341,12 +341,7 @@ function Result({
               decimal
             />
           )}
-          <p className={s.small}>
-            평균은 {BENCHMARK.source} 기준입니다. 조사와 계산 방식이 달라 점수가
-            정확히 같지는 않으니 참고용으로 보세요.
-            {!manufacturing &&
-              " 업무 흐름 문항은 제조업이 아닌 회사에 맞게 바꿔서, 비교는 더 느슨합니다."}
-          </p>
+          <p className={s.small}>평균은 {BENCHMARK.source} 기준입니다.</p>
         </div>
       </div>
 
