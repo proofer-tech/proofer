@@ -421,6 +421,16 @@
   transform: translateX(-1px);
 }
 
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+
+  @media (width <= 720px) {
+    grid-template-columns: 1fr;
+  }
+}
+
 .h3 {
   font-size: 18px;
   font-weight: 700;

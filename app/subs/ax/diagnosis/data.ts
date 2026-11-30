@@ -253,6 +253,14 @@ export const STAGES: Stage[] = [
   },
 ];
 
+/** 2026년 공개된 국내 벤처기업 AX 수준 조사(437곳)의 평균. 화면에는 기관 이름을 쓰지 않는다 */
+export const BENCHMARK = {
+  source: "2026년 공개된 국내 벤처기업 437곳 AX 수준 조사",
+  all: 48.0,
+  manufacturing: 39.3,
+  techService: 58.9,
+};
+
 export interface Recommendation {
   /** ax.proofer.tech 에서 쓰는 상품 이름 */
   service: string;

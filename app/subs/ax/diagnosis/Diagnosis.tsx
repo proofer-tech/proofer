@@ -8,6 +8,7 @@ import { generateSubdomainPath } from "@/src/path";
 import { SUB_DOMAIN } from "@/src/constants";
 import {
   AREAS,
+  BENCHMARK,
   QUESTION_COUNT,
   RECOMMEND,
   STAGES,
@@ -46,10 +47,13 @@ function Bar({
   label,
   value,
   strong,
+  decimal,
 }: {
   label: string;
   value: number;
   strong?: boolean;
+  /** 공개 평균처럼 소수 한 자리로 보여 줄 값 */
+  decimal?: boolean;
 }) {
   return (
     <div className={`${s.bar}${strong ? ` ${s.barStrong}` : ""}`}>
@@ -57,7 +61,7 @@ function Bar({
       <span className={s.barTrack}>
         <span className={s.barFill} style={{ width: `${value}%` }} />
       </span>
-      <span className={s.barValue}>{value}</span>
+      <span className={s.barValue}>{decimal ? value.toFixed(1) : value}</span>
     </div>
   );
 }
@@ -280,6 +284,7 @@ function Result({
   const pos = stagePosition(score);
   const areas = areaScores(questions, answers);
   const weak = weakest(questions, answers);
+  const manufacturing = industry === "manufacturing";
 
   return (
     <section className={s.result}>
@@ -316,11 +321,33 @@ function Result({
         </div>
       </div>
 
-      <div className={s.card}>
-        <h3 className={s.h3}>영역별 점수</h3>
-        {AREAS.map((a) => (
-          <Bar key={a.key} label={a.label} value={areas[a.key]} />
-        ))}
+      <div className={s.grid}>
+        <div className={s.card}>
+          <h3 className={s.h3}>영역별 점수</h3>
+          {AREAS.map((a) => (
+            <Bar key={a.key} label={a.label} value={areas[a.key]} />
+          ))}
+        </div>
+        <div className={s.card}>
+          <h3 className={s.h3}>다른 회사와 비교</h3>
+          <Bar label="우리 회사" value={score} strong />
+          <Bar label="벤처기업 전체 평균" value={BENCHMARK.all} decimal />
+          {manufacturing ? (
+            <Bar label="제조업 평균" value={BENCHMARK.manufacturing} decimal />
+          ) : (
+            <Bar
+              label="기술서비스업 평균"
+              value={BENCHMARK.techService}
+              decimal
+            />
+          )}
+          <p className={s.small}>
+            평균은 {BENCHMARK.source} 기준입니다. 조사와 계산 방식이 달라 점수가
+            정확히 같지는 않으니 참고용으로 보세요.
+            {!manufacturing &&
+              " 업무 흐름 문항은 제조업이 아닌 회사에 맞게 바꿔서, 비교는 더 느슨합니다."}
+          </p>
+        </div>
       </div>
 
       <div className={s.card}>
