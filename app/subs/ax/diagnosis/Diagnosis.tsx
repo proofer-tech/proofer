@@ -9,6 +9,8 @@ import { SUB_DOMAIN } from "@/src/constants";
 import {
   AREAS,
   BENCHMARK,
+  INDUSTRIES,
+  industryOf,
   QUESTION_COUNT,
   RECOMMEND,
   STAGES,
@@ -79,7 +81,7 @@ export default function Diagnosis() {
   const started = useRef(false);
 
   const questions = useMemo(
-    () => questionsFor(industry ?? "general"),
+    () => questionsFor(industry ?? "other"),
     [industry],
   );
   const q = questions[idx];
@@ -115,11 +117,11 @@ export default function Diagnosis() {
         const stage = stageOf(score).label;
         track("ax_diagnosis_complete", {
           from,
-          industry: industry ?? "general",
+          industry: industry ?? "other",
           stage,
           score,
         });
-        recordCompletion(industry ?? "general", stage, from);
+        recordCompletion(industry ?? "other", stage, from);
         setStep("result");
       }
     }, 220);
@@ -187,20 +189,16 @@ export default function Diagnosis() {
             업종에 따라 한 문항의 문장과 비교 기준이 달라집니다.
           </p>
           <div className={s.options}>
-            <button
-              type="button"
-              className={`${s.option}${industry === "manufacturing" ? ` ${s.on}` : ""}`}
-              onClick={() => pickIndustry("manufacturing")}
-            >
-              제품을 직접 만들어요 (제조업)
-            </button>
-            <button
-              type="button"
-              className={`${s.option}${industry === "general" ? ` ${s.on}` : ""}`}
-              onClick={() => pickIndustry("general")}
-            >
-              서비스, 소프트웨어, 유통, 그 밖의 일을 해요
-            </button>
+            {INDUSTRIES.map((opt) => (
+              <button
+                key={opt.key}
+                type="button"
+                className={`${s.option}${industry === opt.key ? ` ${s.on}` : ""}`}
+                onClick={() => pickIndustry(opt.key)}
+              >
+                {opt.option}
+              </button>
+            ))}
           </div>
         </section>
       )}
@@ -260,7 +258,7 @@ export default function Diagnosis() {
 
       {step === "result" && (
         <Result
-          industry={industry ?? "general"}
+          industry={industry ?? "other"}
           answers={answers}
           onRestart={restart}
         />
@@ -284,7 +282,7 @@ function Result({
   const pos = stagePosition(score);
   const areas = areaScores(questions, answers);
   const weak = weakest(questions, answers);
-  const manufacturing = industry === "manufacturing";
+  const ind = industryOf(industry);
 
   return (
     <section className={s.result}>
@@ -332,15 +330,7 @@ function Result({
           <h3 className={s.h3}>다른 회사와 비교</h3>
           <Bar label="우리 회사" value={score} strong />
           <Bar label="벤처기업 전체 평균" value={BENCHMARK.all} decimal />
-          {manufacturing ? (
-            <Bar label="제조업 평균" value={BENCHMARK.manufacturing} decimal />
-          ) : (
-            <Bar
-              label="기술서비스업 평균"
-              value={BENCHMARK.techService}
-              decimal
-            />
-          )}
+          <Bar label={ind.avgLabel} value={ind.avg} decimal />
           <p className={s.small}>
             평균은{" "}
             <a href={BENCHMARK.sourceUrl} target="_blank" rel="noreferrer">

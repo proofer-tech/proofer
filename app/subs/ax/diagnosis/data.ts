@@ -5,7 +5,8 @@
 // 가중치 없이 합계를 100점으로 환산한다.
 
 export type AreaKey = "direction" | "people" | "system" | "use";
-export type Industry = "general" | "manufacturing";
+/** 업종 구분은 비교 자료의 업종별 평균(기술서비스업, 제조업, 기타)과 같다 */
+export type Industry = "manufacturing" | "techService" | "other";
 
 export interface Area {
   key: AreaKey;
@@ -30,8 +31,8 @@ export interface Question {
   hint?: string;
 }
 
-/** Q7 은 업종에 따라 문장이 갈린다. 점수와 영역은 같다 */
-const Q7: Record<Industry, Question> = {
+/** Q7 은 제조업과 그 밖의 업종에서 문장이 갈린다. 점수와 영역은 같다 */
+const Q7: Record<"general" | "manufacturing", Question> = {
   general: {
     id: "Q7",
     area: "system",
@@ -200,7 +201,11 @@ const BASE: Question[] = [
 /** 업종에 맞춘 12문항 */
 export function questionsFor(industry: Industry): Question[] {
   const list = [...BASE];
-  list.splice(6, 0, Q7[industry]);
+  list.splice(
+    6,
+    0,
+    Q7[industry === "manufacturing" ? "manufacturing" : "general"],
+  );
   return list;
 }
 
@@ -257,6 +262,7 @@ export const STAGES: Stage[] = [
  * 비교 평균의 출처: 공공데이터포털 파일데이터 15159533 (https://www.data.go.kr/data/15159533/fileData.do),
  * 2026년 4월 발간 보고서. 2026-03-04~03-20 이메일 설문, 38,411곳 중 437곳 유효 응답.
  * 전체 평균 48.0, 업종별 평균 기술서비스업 58.9, 제조업 39.3, 기타 47.1 (2026-11-30 원문 대조).
+ * 업종별 평균은 아래 INDUSTRIES 에 있다.
  * 화면에는 기관 이름을 쓰지 않는다.
  */
 export const BENCHMARK = {
@@ -264,9 +270,40 @@ export const BENCHMARK = {
     "공공데이터포털에 공개된 중소·벤처기업 AX 실태분석 자료(2026년 4월, 437곳)",
   sourceUrl: "https://www.data.go.kr/data/15159533/fileData.do",
   all: 48.0,
-  manufacturing: 39.3,
-  techService: 58.9,
 };
+
+export interface IndustryOption {
+  key: Industry;
+  /** 업종 질문의 선택지 */
+  option: string;
+  /** 비교 카드의 막대 이름 */
+  avgLabel: string;
+  avg: number;
+}
+
+export const INDUSTRIES: IndustryOption[] = [
+  {
+    key: "manufacturing",
+    option: "제품을 직접 만들어요 (제조업)",
+    avgLabel: "제조업 평균",
+    avg: 39.3,
+  },
+  {
+    key: "techService",
+    option: "IT, 소프트웨어, 연구개발처럼 기술로 서비스를 해요",
+    avgLabel: "기술서비스업 평균",
+    avg: 58.9,
+  },
+  {
+    key: "other",
+    option: "유통, 도소매, 그 밖의 일을 해요",
+    avgLabel: "그 밖의 업종 평균",
+    avg: 47.1,
+  },
+];
+
+export const industryOf = (key: Industry): IndustryOption =>
+  INDUSTRIES.find((i) => i.key === key) ?? INDUSTRIES[2];
 
 export interface Recommendation {
   /** ax.proofer.tech 에서 쓰는 상품 이름 */
