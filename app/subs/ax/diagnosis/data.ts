@@ -1,8 +1,8 @@
 // AX 자가진단의 문항, 단계, 비교 숫자, 추천, 채점.
 // 문항 정본: 팀 프루퍼 WS `프로젝트/AX서비스/AX자가진단_문항_프루퍼톤_v0.2_20261130.md`.
 // 문면을 바꿀 때는 정본 문서도 같이 고친다.
-// 구조(4영역 x 3문항, 4지선다 1~4점)와 단계 구간은 기술보증기금 AX혁신지수(2026)를 따랐다.
-// 기보는 가중치를 공개하지 않아 여기서는 가중치 없이 합계를 100점으로 환산한다.
+// 구조는 4영역 x 3문항, 4지선다 1~4점이다.
+// 가중치 없이 합계를 100점으로 환산한다.
 
 export type AreaKey = "direction" | "people" | "system" | "use";
 export type Industry = "general" | "manufacturing";
@@ -214,7 +214,7 @@ export interface Stage {
   desc: string;
 }
 
-/** 단계 구간은 기보 AX혁신지수와 같다. 설명은 프루퍼 문장이다 */
+/** 다섯 단계와 점수 구간 */
 export const STAGES: Stage[] = [
   {
     key: "basic",
@@ -253,9 +253,9 @@ export const STAGES: Stage[] = [
   },
 ];
 
-/** 기술보증기금 「중소벤처기업 AX혁신지수 실태분석」(2026-04, 벤처기업 437곳) 공개 수치 */
+/** 2026년 공개된 국내 벤처기업 AX 수준 조사(437곳)의 평균. 화면에는 기관 이름을 쓰지 않는다 */
 export const BENCHMARK = {
-  source: "기술보증기금 AX혁신지수 1차 실태분석(2026년 4월, 벤처기업 437곳)",
+  source: "2026년 공개된 국내 벤처기업 437곳 AX 수준 조사",
   all: 48.0,
   manufacturing: 39.3,
   techService: 58.9,

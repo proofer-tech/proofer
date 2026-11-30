@@ -27,6 +27,22 @@ type Step = "intro" | "industry" | "q" | "result";
 
 const href = (path: string) => generateSubdomainPath(path, SUB_DOMAIN.ax);
 
+/**
+ * 진단을 마친 1건을 HR Avengers 의 누적 참여자 수에 더한다. 업종, 단계, 유입 경로만 보낸다.
+ * 운영 도메인에서만 보내서 미리보기와 로컬 실행은 세지 않는다. 실패해도 화면에는 영향이 없다.
+ */
+const COMPLETION_ENDPOINT = "https://hravengers.co.kr/api/ax-completions";
+
+function recordCompletion(industry: Industry, stage: string, source: string) {
+  if (window.location.hostname !== "ax.proofer.tech") return;
+  fetch(COMPLETION_ENDPOINT, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ industry, stage, source }),
+    keepalive: true,
+  }).catch(() => {});
+}
+
 function Bar({
   label,
   value,
@@ -96,12 +112,14 @@ export default function Diagnosis() {
         setIdx(idx + 1);
       } else {
         const score = totalScore(next);
+        const stage = stageOf(score).label;
         track("ax_diagnosis_complete", {
           from,
           industry: industry ?? "general",
-          stage: stageOf(score).label,
+          stage,
           score,
         });
+        recordCompletion(industry ?? "general", stage, from);
         setStep("result");
       }
     }, 220);
@@ -144,8 +162,8 @@ export default function Diagnosis() {
               <strong>약 3분</strong>
             </li>
             <li>
-              <span>비교 기준</span>
-              <strong>기보 AX혁신지수 1차 평균</strong>
+              <span>결과</span>
+              <strong>5단계 · 영역별 점수</strong>
             </li>
           </ul>
           <div className={s.actions}>
@@ -324,11 +342,10 @@ function Result({
             />
           )}
           <p className={s.small}>
-            평균은 {BENCHMARK.source} 공개 수치입니다. 이 진단은 같은 네 영역과
-            다섯 단계를 쓰지만 가중치 없이 계산해서 점수가 정확히 같지는
-            않습니다.
+            평균은 {BENCHMARK.source} 기준입니다. 조사와 계산 방식이 달라 점수가
+            정확히 같지는 않으니 참고용으로 보세요.
             {!manufacturing &&
-              " 업무 흐름 문항은 제조업이 아닌 회사에 맞게 바꿔서, 참고용으로 보시면 됩니다."}
+              " 업무 흐름 문항은 제조업이 아닌 회사에 맞게 바꿔서, 비교는 더 느슨합니다."}
           </p>
         </div>
       </div>
@@ -383,8 +400,8 @@ function Result({
           처음부터 다시 하기
         </button>
         <span className={s.note}>
-          답한 내용은 저장하지 않습니다. 진단을 마친 횟수와 단계만 익명 통계로
-          셉니다.
+          답한 내용은 저장하지 않습니다. 진단을 마친 횟수와 업종, 단계만 익명
+          통계로 셉니다.
         </span>
       </div>
     </section>

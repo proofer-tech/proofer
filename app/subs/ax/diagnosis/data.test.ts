@@ -32,7 +32,7 @@ describe("AX 자가진단 채점", () => {
     expect(totalScore(all(4))).toBe(100);
   });
 
-  it("단계 구간은 기보와 같다", () => {
+  it("점수를 다섯 단계로 나눈다", () => {
     expect(stageOf(0).label).toBe("기초");
     expect(stageOf(19).label).toBe("기초");
     expect(stageOf(20).label).toBe("준비");

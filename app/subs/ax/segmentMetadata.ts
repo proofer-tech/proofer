@@ -79,7 +79,6 @@ export function diagnosisMetadata(): Metadata {
       "AX 자가진단",
       "AI 전환 진단",
       "AX 진단",
-      "AX혁신지수",
       "AI 도입 수준 진단",
       "기업 AI 진단",
     ],
