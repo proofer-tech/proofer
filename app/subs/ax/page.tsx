@@ -250,6 +250,7 @@ export default function Page() {
               <a href="#org">AI Native 조직</a>
               <a href="#start">커리큘럼</a>
               <a href="#faq">자주 묻는 질문</a>
+              <Link href="/diagnosis">AX 자가진단</Link>
               <AxInquireButton className={s.navCta}>
                 무료상담 신청
               </AxInquireButton>
@@ -400,6 +401,16 @@ export default function Page() {
               됩니다.
             </p>
           </div>
+          <Link data-m="rv" href="/diagnosis" className={s.diag}>
+            <span>
+              <strong>어디에 해당하는지 모르겠다면</strong>
+              <span>
+                12문항 AX 자가진단으로 우리 회사 단계와 먼저 손볼 곳을 확인해
+                보세요. 3분이면 됩니다.
+              </span>
+            </span>
+            <em>자가진단 시작</em>
+          </Link>
           <div data-m="rvs" className={s.rowLinks}>
             {CURRICULUM.map(([when, title, desc, out]) => (
               <Link key={title} href="/enterprise" className={s.rowLink}>

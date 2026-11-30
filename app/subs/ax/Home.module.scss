@@ -917,3 +917,48 @@
     padding: 11px 0;
   }
 }
+
+/* #start 안의 자가진단 띠 */
+.diag {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding: 22px 26px;
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+  background: #f5f6fa;
+  color: var(--fg-1);
+  text-decoration: none;
+
+  > span {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  strong {
+    font-size: 17px;
+  }
+
+  span span {
+    color: var(--fg-2);
+    font-size: 14.5px;
+  }
+
+  em {
+    flex: none;
+    padding: 11px 20px;
+    border-radius: 999px;
+    background: var(--blue);
+    color: #fff;
+    font-size: 14.5px;
+    font-style: normal;
+    font-weight: 700;
+  }
+
+  &:hover em {
+    background: #2a42c8;
+  }
+}
