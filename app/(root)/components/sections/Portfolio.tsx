@@ -38,6 +38,14 @@ const SERVICES: Service[] = [
     desc: "티켓 큐로 AI 에이전트 팀을 돌리는 로컬 멀티 에이전트 매니지먼트 시스템입니다.",
   },
   {
+    name: "context-protocol",
+    icon: "/assets/images/context-protocol/icon.svg",
+    status: "활동 중",
+    live: true,
+    href: "https://context-protocol.proofer.tech",
+    desc: "Claude, Codex, Cursor가 쓰는 지침과 기억을 내 폴더의 파일로 두는 소버린 AI 메모리 프로토콜입니다.",
+  },
+  {
     name: "포폴",
     icon: "/assets/images/pofol/icon.svg",
     status: "활동 중",
