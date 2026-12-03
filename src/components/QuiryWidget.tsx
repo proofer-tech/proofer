@@ -27,13 +27,20 @@ export default function QuiryWidget({
   }, []);
 
   return (
-    <Script
-      id="quiry-loader"
-      src={`${QUIRY_URL}/w.js`}
-      strategy="lazyOnload"
-      data-workspace="proofer"
-      data-widget={widget}
-      {...(launcher ? {} : { "data-launcher": "false" })}
-    />
+    <>
+      <Script
+        id="quiry-form"
+        src={`${QUIRY_URL}/m/form.js`}
+        strategy="lazyOnload"
+      />
+      <Script
+        id="quiry-loader"
+        src={`${QUIRY_URL}/w.js`}
+        strategy="lazyOnload"
+        data-workspace="proofer"
+        data-widget={widget}
+        {...(launcher ? {} : { "data-launcher": "false" })}
+      />
+    </>
   );
 }

@@ -77,9 +77,6 @@ export const metadata = generateMetadataFromTitle(
 export default async function RootLayout({ children }: { children: any }) {
   return (
     <html lang="ko" suppressHydrationWarning>
-      <head>
-        <script async src="https://tally.so/widgets/embed.js"></script>
-      </head>
       <body>
         {children}
         <Toaster />

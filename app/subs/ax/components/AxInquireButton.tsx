@@ -11,7 +11,7 @@ interface AxInquireButtonProps {
   style?: React.CSSProperties;
 }
 
-/** "무료 AX 상담" 버튼. quiry 상담창을 연다(Tally 아님). */
+/** "무료 AX 상담" 버튼. quiry 상담창을 연다(문의 폼 아님). */
 export default function AxInquireButton({
   className,
   children,

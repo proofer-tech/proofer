@@ -1,6 +1,6 @@
 "use client";
 
-import useTallyInquireForm from "@/src/hooks/tally";
+import { openInquireForm } from "@/src/hooks/quiry";
 import s from "./Price.module.scss";
 
 const PLANS = [
@@ -35,7 +35,6 @@ const PLANS = [
 ];
 
 export default function Price() {
-  const { openTallyPopup } = useTallyInquireForm({});
   return (
     <section id="price" className={s.root}>
       <div className={`sism-container ${s.inner}`}>
@@ -76,7 +75,11 @@ export default function Price() {
             <strong>하루 안에 메일로 견적을 드립니다</strong>
             <p>요구사항명세서를 첨부하거나 필요한 기능을 정리해 보내 주세요.</p>
           </div>
-          <button type="button" className="sism-btn-p" onClick={openTallyPopup}>
+          <button
+            type="button"
+            className="sism-btn-p"
+            onClick={() => openInquireForm()}
+          >
             이메일로 견적 받아보기
           </button>
         </div>

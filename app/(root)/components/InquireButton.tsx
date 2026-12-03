@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useContext } from "react";
-import TallyContext from "@/src/contexts/TallyContext";
+import React from "react";
+import { openInquireForm } from "@/src/hooks/quiry";
 
 interface InquireButtonProps {
   className?: string;
@@ -9,20 +9,18 @@ interface InquireButtonProps {
   style?: React.CSSProperties;
 }
 
-/** "무료상담 신청" 버튼. 기존 Tally 팝업 연동을 재사용한다. */
+/** "무료상담 신청" 버튼. quiry 문의 폼을 연다. */
 export default function InquireButton({
   className,
   children,
   style,
 }: InquireButtonProps) {
-  const { openTallyPopup } = useContext(TallyContext);
-
   return (
     <button
       type="button"
       className={className}
       style={style}
-      onClick={() => openTallyPopup()}
+      onClick={() => openInquireForm()}
     >
       {children}
     </button>

@@ -3,17 +3,12 @@ import LandingPageShell, {
   LandingPageShellProps,
 } from "@/app/components/LandingPageShell";
 
-import useTallyInquireForm from "@/src/hooks/tally";
-import {
-  InquireCompletedModal,
-  NotReadyYetModal,
-  ServiceEndedModal,
-} from "@/app/components/Modal";
+import { NotReadyYetModal, ServiceEndedModal } from "@/app/components/Modal";
 import React, { useCallback, useEffect, useState } from "react";
 import Footer from "@/app/components/Footer";
 import Header, { HeaderPortal } from "@/app/components/Header";
 import QuiryWidget from "@/src/components/QuiryWidget";
-import TallyContext from "@/src/contexts/TallyContext";
+import { openInquireForm } from "@/src/hooks/quiry";
 
 function useDisclosure(initial: boolean) {
   const [opened, setOpened] = useState(initial);
@@ -66,12 +61,7 @@ export default function LandingPageShellLayout({
   const [serviceEndedModalOpened, serviceEndedModal] =
     useDisclosure(isServiceEnded);
   const [notReadyYetModalOpened, notReadyYetModal] = useDisclosure(false);
-  const [isInquireCompletedModalOpened, inquireCompletedModal] =
-    useDisclosure(false);
 
-  const tallyInquireForm = useTallyInquireForm({
-    onSubmit: () => inquireCompletedModal.open(),
-  });
   const hash = useHash();
   useEffect(() => {
     if (hash) {
@@ -91,13 +81,11 @@ export default function LandingPageShellLayout({
           isNavbarOpened={navbarDisclosure[0]}
           portals={portals}
           onBurgerClick={navbarDisclosure[1].toggle}
-          onInquireClick={() => tallyInquireForm.openTallyPopup()}
+          onInquireClick={() => openInquireForm()}
           logoSrc={logoSrc}
         />
         <main className="w-full pt-[60px]">
-          <TallyContext.Provider value={tallyInquireForm}>
-            <div className="h-full w-full">{children}</div>
-          </TallyContext.Provider>
+          <div className="h-full w-full">{children}</div>
         </main>
         <footer className="bg-transparent">
           <Footer
@@ -106,7 +94,7 @@ export default function LandingPageShellLayout({
                 <a key={2} href="https://proofer.tech" className={linkClass}>
                   About 프루퍼
                 </a>,
-                <span key={1} onClick={() => tallyInquireForm.openTallyPopup()}>
+                <span key={1} onClick={() => openInquireForm()}>
                   문의 & 지원
                 </span>,
                 <a key={3} href="/health" className={linkClass}>
@@ -122,10 +110,6 @@ export default function LandingPageShellLayout({
           />
         </footer>
       </LandingPageShell>
-      <InquireCompletedModal
-        isOpened={isInquireCompletedModalOpened}
-        onCloseClick={inquireCompletedModal.close}
-      />
       <NotReadyYetModal
         isOpened={notReadyYetModalOpened}
         onCloseClick={notReadyYetModal.close}

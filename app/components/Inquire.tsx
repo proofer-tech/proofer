@@ -1,5 +1,5 @@
 "use client";
-import React, { useContext, useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -8,7 +8,7 @@ import {
   PopoverContent,
 } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
-import TallyContext from "@/src/contexts/TallyContext";
+import { openInquireForm } from "@/src/hooks/quiry";
 import { useIsMobileMedia } from "@/src/hooks/mediaQuery";
 
 // 창 세로 스크롤 위치를 추적한다.
@@ -36,15 +36,6 @@ export function InquireForm({
   const isMobileMedia = useIsMobileMedia();
   const [isPopoverOpened, setPopoverOpened] = useState<boolean>(false);
   const [inquireEmail, setInquireEmail] = useState<string>("");
-
-  const { tallyOptions, setTallyOptions, openTallyPopup } =
-    useContext(TallyContext);
-  useEffect(() => {
-    const newOptions = Object.assign(tallyOptions, {
-      hiddenFields: { email: inquireEmail },
-    });
-    setTallyOptions(newOptions);
-  }, [tallyOptions, setTallyOptions, inquireEmail]);
 
   return (
     <>
@@ -79,7 +70,7 @@ export function InquireForm({
           isMobileMedia && "w-full",
         )}
         style={{ backgroundColor: btnColor }}
-        onClick={() => openTallyPopup()}
+        onClick={() => openInquireForm(inquireEmail)}
       >
         {btnText}
       </Button>
