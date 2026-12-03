@@ -8,8 +8,8 @@ export default function PrivacyPage() {
     <LegalPage
       title="개인정보 처리방침"
       file="privacy.ko.md"
-      edition="2026-11-29"
-      effective="2026-11-30"
+      edition="2026-12-04"
+      effective="2026-12-11"
     />
   );
 }
