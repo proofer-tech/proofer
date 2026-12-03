@@ -1471,6 +1471,17 @@ html.snapping {
     color: var(--ink);
   }
 
+  .foot-grid a:hover {
+    text-decoration: underline;
+  }
+
+  .foot-grid a:focus-visible {
+    text-decoration: underline;
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
   .soc {
     display: inline-flex;
     gap: 10px;
