@@ -68,3 +68,20 @@ export function homeMetadata(): Metadata {
     url: ORIGIN,
   });
 }
+
+/** AX 자가진단(`/diagnosis`)의 title, description, og */
+export function diagnosisMetadata(): Metadata {
+  return build({
+    title: "AX 자가진단, 우리 회사 AI 전환은 몇 단계일까",
+    description:
+      "12문항으로 우리 회사의 AI 전환 수준을 진단합니다. 방향, 사람과 예산, 시스템과 데이터, 실제 활용 네 영역 점수와 다섯 단계 결과, 먼저 손볼 곳을 무료로 확인하세요.",
+    keywords: [
+      "AX 자가진단",
+      "AI 전환 진단",
+      "AX 진단",
+      "AI 도입 수준 진단",
+      "기업 AI 진단",
+    ],
+    url: `${ORIGIN}/diagnosis`,
+  });
+}

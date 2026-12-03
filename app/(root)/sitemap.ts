@@ -35,6 +35,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1.0,
     },
     {
+      url: "https://odi-audit.proofer.tech/",
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    {
       url: generateUrl("/docs/introduction-of-proofer"),
       lastModified: new Date(),
       changeFrequency: "monthly",

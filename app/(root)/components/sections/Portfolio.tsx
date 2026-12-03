@@ -38,6 +38,14 @@ const SERVICES: Service[] = [
     desc: "티켓 큐로 AI 에이전트 팀을 돌리는 로컬 멀티 에이전트 매니지먼트 시스템입니다.",
   },
   {
+    name: "context-protocol",
+    icon: "/assets/images/context-protocol/icon.svg",
+    status: "활동 중",
+    live: true,
+    href: "https://context-protocol.proofer.tech",
+    desc: "Claude, Codex, Cursor가 쓰는 지침과 기억을 내 폴더의 파일로 두는 소버린 AI 메모리 프로토콜입니다.",
+  },
+  {
     name: "포폴",
     icon: "/assets/images/pofol/icon.svg",
     status: "활동 중",
@@ -72,9 +80,10 @@ const SERVICES: Service[] = [
   {
     name: "quiry",
     icon: "/assets/images/quiry/icon.svg",
-    status: "준비 중",
-    live: false,
-    desc: "채널톡을 대체하는 자체 고객 문의 서비스로, 웹 위젯과 운영자 콘솔로 이뤄집니다.",
+    status: "활동 중",
+    live: true,
+    href: "https://quiry.me",
+    desc: "바이브 코더를 위한 고객센터입니다. 문의 위젯, 운영 콘솔, 알림, MCP를 한곳에서 씁니다.",
   },
 ].sort((x, y) => Number(y.live) - Number(x.live));
 

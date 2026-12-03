@@ -58,6 +58,16 @@ export default function Footer() {
               프루퍼 SI SM
             </a>
           </div>
+          <div>
+            <a
+              href="https://odi-audit.proofer.tech/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              오디의 감사일지
+              <span className="sr-only"> (새 탭에서 열림)</span>
+            </a>
+          </div>
           <div className="soc">
             <a
               href="https://www.linkedin.com/showcase/proofer-tech"
