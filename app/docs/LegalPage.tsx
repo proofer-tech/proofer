@@ -22,11 +22,13 @@ export default function LegalPage({
   file,
   edition,
   effective,
+  previous = [],
 }: {
   title: string;
   file: string;
   edition: string;
   effective: string;
+  previous?: { edition: string; href: string }[];
 }) {
   const blocks = parseMd(
     readFileSync(join(process.cwd(), "src/legal", file), "utf8"),
@@ -38,6 +40,19 @@ export default function LegalPage({
         <p className="text-sm text-[var(--color-darkgray-2)]">
           판 {edition} · 시행일 {effective}
         </p>
+        {previous.length > 0 && (
+          <p className="text-sm text-[var(--color-darkgray-2)]">
+            이전 판:{" "}
+            {previous.map((v, i) => (
+              <React.Fragment key={v.href}>
+                {i > 0 && ", "}
+                <a href={v.href} className="text-blue-600 underline">
+                  {v.edition} 판
+                </a>
+              </React.Fragment>
+            ))}
+          </p>
+        )}
         <div className="flex min-w-0 flex-col gap-4 [&>*]:min-w-0 [&_a]:text-blue-600 [&_a]:underline [&_h2]:mt-6 [&_h2]:text-2xl [&_h2]:font-bold [&_h3]:mt-4 [&_h3]:text-xl [&_h3]:font-bold [&_ol]:list-decimal [&_ol]:pl-6 [&_table]:border-collapse [&_td]:border [&_td]:p-2 [&_th]:border [&_th]:p-2 [&_ul]:list-disc [&_ul]:pl-6">
           {blocks.map((b, i) => {
             switch (b.t) {
