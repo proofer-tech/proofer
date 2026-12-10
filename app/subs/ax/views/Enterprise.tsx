@@ -29,6 +29,10 @@ export const FAQ: { q: string; a: string }[] = [
     a: "고객사가 쓰는 도구에 맞춰 트랙을 고릅니다. L2는 Claude, Copilot, Gemini, L4는 Claude Code, Google Antigravity, Codex 가운데 고릅니다.",
   },
   {
+    q: "구축이 끝나면 운영은 누가 봅니까.",
+    a: "에이전트마다 결과를 채점하는 평가표와 실행, 실패, 비용을 보는 현황판을 만들어 사내 담당자에게 넘깁니다. 업무마다 쓸 모델을 정해 두어 비용이 불필요하게 커지지 않게 합니다.",
+  },
+  {
     q: "견적과 일정은 언제 나옵니까.",
     a: "AX 도입 상담이 먼저입니다. 조직 규모와 목표를 듣고 커리큘럼 초안과 견적, 일정을 함께 드립니다.",
   },
@@ -718,7 +722,29 @@ export default function EnterpriseView() {
                 </div>
               </div>
             </div>
-            <div className="grid4">
+            <div className="rec">
+              <span className="tag">기록이 쌓이는 방식</span>
+              <div className="grid3">
+                <div className="card">
+                  <h3>회의</h3>
+                  <p>회의 녹음과 회의록이 끝나는 대로 온톨로지에 들어갑니다.</p>
+                </div>
+                <div className="card">
+                  <h3>메일과 메신저</h3>
+                  <p>
+                    정해진 시각마다 새 대화를 모아 넣고, 결정과 할 일을 따로
+                    표시합니다.
+                  </p>
+                </div>
+                <div className="card">
+                  <h3>문서</h3>
+                  <p>
+                    업무툴에 올라온 문서가 바뀌면 다시 읽어 최신판으로 맞춥니다.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div className="grid4 c5">
               <div className="card">
                 <span className="num">01</span>
                 <h3>연동</h3>
@@ -740,6 +766,14 @@ export default function EnterpriseView() {
                 <p>
                   조직별 권한과 작업 규칙을 세팅하고 돌아가는 것을 확인한 뒤
                   나옵니다.
+                </p>
+              </div>
+              <div className="card">
+                <span className="num">05</span>
+                <h3>운영 기준</h3>
+                <p>
+                  에이전트별 평가표와 실행 현황판을 두고, 업무마다 쓸 모델을
+                  정해 비용을 관리합니다.
                 </p>
               </div>
             </div>

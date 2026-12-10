@@ -1793,3 +1793,10 @@
 .axw img[data-nimg="fill"] {
   object-fit: cover;
 }
+
+/* 업무환경 섹션: 기록이 쌓이는 방식 */
+.axw .rec {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
