@@ -1,0 +1,104 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-10-23T09:00:00Z"
+  },
+  "title": "ax.proofer.tech 웹 시안",
+  "launch": {
+    "view": "canvas",
+    "page": "home"
+  },
+  "pages": [
+    {
+      "id": "home",
+      "name": "첫 화면 /"
+    },
+    {
+      "id": "corp",
+      "name": "기업 교육"
+    },
+    {
+      "id": "open",
+      "name": "공개 교육"
+    }
+  ],
+  "boards": {
+    "Startup.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 8000,
+      "title": "/startup 스타트업",
+      "expand": "fill",
+      "is_interactive": true,
+      "page": "corp"
+    },
+    "Growth.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 8000,
+      "title": "/growth 중소-중견",
+      "expand": "fill",
+      "is_interactive": true,
+      "page": "corp"
+    },
+    "Main.dc.html": {
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 8000,
+      "title": "/enterprise 엔터프라이즈",
+      "expand": "fill",
+      "is_interactive": true,
+      "page": "corp"
+    },
+    "Open.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 8000,
+      "title": "/open 공개 교육",
+      "expand": "fill",
+      "is_interactive": true,
+      "page": "open"
+    },
+    "Home.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 5600,
+      "title": "/ 첫 화면",
+      "expand": "fill",
+      "is_interactive": true,
+      "page": "home"
+    }
+  },
+  "order": [
+    "Home.dc.html",
+    "Main.dc.html",
+    "Startup.dc.html",
+    "Growth.dc.html",
+    "Open.dc.html"
+  ],
+  "notes": {
+    "rowTitle": {
+      "x": 0,
+      "y": -300,
+      "text": "스타트업, 중소-중견, 엔터프라이즈",
+      "kind": "title1",
+      "maxW": 4480,
+      "page": "corp"
+    }
+  },
+  "designSystems": [
+    {
+      "title": "Proofer Design System",
+      "namespace": "proofer",
+      "artifact": "https://claude.ai/artifact/VpCr3nbfyQHE4Cx8YiD2WR",
+      "version": "1792443291-3c06",
+      "copiedAt": "2026-10-23T09:00:00Z"
+    }
+  ]
+}
