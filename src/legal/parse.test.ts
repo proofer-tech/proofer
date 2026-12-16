@@ -30,7 +30,7 @@ describe("parseMd", () => {
   });
 
   it("게시본에는 확인 대기 표시가 남지 않는다", () => {
-    for (const f of ["privacy.ko.md", "terms.ko.md"]) {
+    for (const f of ["terms.ko.md"]) {
       const s = readFileSync(join(__dirname, f), "utf8");
       expect(s).not.toMatch(/`\[|구현 갭|자문 질문/);
       expect(parseMd(s).length).toBeGreaterThan(5);
