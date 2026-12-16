@@ -29,14 +29,10 @@ export default function QuiryWidget({
   return (
     <>
       <Script
-        id="quiry-form"
-        src={`${QUIRY_URL}/m/form.js`}
-        strategy="lazyOnload"
-      />
-      <Script
         id="quiry-loader"
-        src={`${QUIRY_URL}/w.js`}
+        src={`${QUIRY_URL}/core.js`}
         strategy="lazyOnload"
+        data-modules="chat,form"
         data-workspace="proofer"
         data-widget={widget}
         {...(launcher ? {} : { "data-launcher": "false" })}
