@@ -74,13 +74,6 @@ const MEMBERS = [
     desc: "SI 부터 리디북스, 토스까지 10년이상 서비스를 만들어 온 엔지니어이자 경영자입니다. AI 에이전트가 사람의 개입 없이 긴 작업을 이어가는 업무 구조를 설계하고, 조직에 맞는 AI 업무환경을 구축해 실제 운영까지 연결합니다.",
   },
   {
-    img: "hr",
-    name: "조직 설계 담당 경영진",
-    role: "AI Native 조직 설계",
-    alt: "조직 설계 담당 경영진 일러스트",
-    desc: "대형 이커머스를 거친 HR 20년 경력에 스타트업 대표 경험이 있습니다. 인수된 회사의 국내대표로 매각까지 경영했고, AI와 사람이 일을 나누는 조직 구조와 채용, 평가 기준을 설계합니다.",
-  },
-  {
     img: "dev",
     name: "개발 총괄 출신 컨설턴트",
     role: "AI 도입과 시스템 구축",
@@ -522,7 +515,7 @@ export default function Page() {
 
       <footer className={s.footer}>
         <div>
-          <span>프루퍼 주식회사, 대표 임한솔, 임덕만</span>
+          <span>프루퍼 주식회사, 대표 임한솔</span>
           <span>사업자등록번호 337-81-03650</span>
           <span>서울 강남구 강남대로112길 47, 2층 421A호</span>
           <a href="https://proofer.tech">proofer.tech</a>
