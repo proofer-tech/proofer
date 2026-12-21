@@ -38,7 +38,7 @@ export default function Page() {
         </Suspense>
       </main>
       <footer className={s.footer}>
-        <span>프루퍼 주식회사, 대표 임한솔, 임덕만</span>
+        <span>프루퍼 주식회사, 대표 임한솔</span>
         <span>사업자등록번호 337-81-03650</span>
         <span>info@proofer.tech</span>
         <a href="https://proofer.tech/docs/privacy">
