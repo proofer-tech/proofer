@@ -54,6 +54,25 @@ export default function Team() {
               </div>
             </div>
           </a>
+          <div className="tcard reveal d3">
+            <div className="pic green">
+              <span className="pic-ph" aria-hidden="true">
+                L
+              </span>
+            </div>
+            <div className="tinfo">
+              <h3>
+                Louis <span>이사</span>
+              </h3>
+              <p className="role">20년 동안 사람과 조직을 키워 왔습니다.</p>
+              <div className="tags">
+                <span>연세대 MBA</span>
+                <span>쿠팡</span>
+                <span>HR 20년+</span>
+                <span>스타트업 대표</span>
+              </div>
+            </div>
+          </div>
         </div>
         <p
           className="muted center reveal d4"
