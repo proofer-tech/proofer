@@ -61,9 +61,7 @@ export default function Team() {
               </span>
             </div>
             <div className="tinfo">
-              <h3>
-                Louis <span>이사</span>
-              </h3>
+              <h3>Louis</h3>
               <p className="role">20년 동안 사람과 조직을 키워 왔습니다.</p>
               <div className="tags">
                 <span>연세대 MBA</span>
