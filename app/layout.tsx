@@ -2,7 +2,6 @@ import "./globals.scss";
 import "dayjs/locale/en";
 import React from "react";
 import { Analytics } from "@vercel/analytics/react";
-import { SpeedInsights } from "@vercel/speed-insights/next";
 
 import type { Viewport } from "next";
 import { GoogleAnalytics } from "@next/third-parties/google";
@@ -81,7 +80,6 @@ export default async function RootLayout({ children }: { children: any }) {
         {children}
         <Toaster />
         <Analytics />
-        <SpeedInsights />
         <GoogleAnalytics gaId="G-L765E402KF" />
       </body>
     </html>
